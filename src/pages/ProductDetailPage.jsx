@@ -63,21 +63,21 @@ export default function ProductDetailPage({
   const recommendations = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
 
   return (
-    <section className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-3 sm:py-6 space-y-5 sm:space-y-10">
-      <div className="flex items-center gap-2 sm:gap-3">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6 sm:space-y-10">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onBackToCatalog}
-          className="w-9 h-9 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-text hover:border-brand hover:text-brand transition-colors"
+          className="w-9 h-9 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-text hover:border-brand hover:text-brand transition-colors shrink-0"
         >
           <Icon icon="lucide:chevron-left" className="w-4 h-4" />
         </button>
-        <p className="text-sm text-brand-muted font-medium">
+        <p className="text-xs sm:text-sm text-brand-muted font-medium truncate">
           {catObj ? catObj.name : 'Katalog'} / {product.name}
         </p>
       </div>
 
-      <div ref={detailCardRef} className="bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-3 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8">
+      <div ref={detailCardRef} className="bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8">
         <div className="lg:col-span-5">
           <div className="rounded-2xl overflow-hidden bg-brand-soft aspect-square relative">
             <img
@@ -85,19 +85,21 @@ export default function ProductDetailPage({
               alt={product.name}
               className="w-full h-full object-cover"
             />
+            {product.badge && (
+              <div className="absolute top-4 -right-10 rotate-45 bg-amber-300 text-amber-950 text-[10px] sm:text-xs font-extrabold px-11 py-1 shadow-sm tracking-wide uppercase">
+                {product.badge}
+              </div>
+            )}
           </div>
         </div>
 
         <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-          <div className="space-y-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
-              {product.badge || 'Menu Pilihan'}
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-text">
+          <div className="space-y-3 sm:space-y-4">
+            <h1 className="text-xl sm:text-3xl font-extrabold text-brand-text line-clamp-2 sm:line-clamp-none">
               {product.name}
             </h1>
 
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex items-center gap-2 text-xs sm:text-sm">
               <div className="flex items-center text-amber-400">
                 <Icon icon="mdi:star" className="w-4 h-4" />
                 <Icon icon="mdi:star" className="w-4 h-4" />
@@ -109,23 +111,28 @@ export default function ProductDetailPage({
               <span className="text-brand-muted">({product.reviews} Ulasan)</span>
             </div>
 
-            <div className="flex items-baseline gap-3">
-              <span className="text-2xl font-extrabold text-brand">
+            {/* Original Price + Discount % ABOVE Discounted Price */}
+            <div className="flex flex-col gap-1">
+              {product.originalPrice && (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs sm:text-sm text-brand-muted line-through">
+                    {formatRupiah(product.originalPrice)}
+                  </span>
+                  {discountPct > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-brand-soft text-brand text-[11px] font-bold">
+                      Hemat {discountPct}%
+                    </span>
+                  )}
+                </div>
+              )}
+              <span className="text-2xl sm:text-3xl font-extrabold text-brand leading-tight">
                 {formatRupiah(product.price)}
               </span>
-              {product.originalPrice && (
-                <span className="text-base text-brand-muted line-through">
-                  {formatRupiah(product.originalPrice)}
-                </span>
-              )}
-              {discountPct > 0 && (
-                <span className="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-xs font-bold">
-                  Hemat {discountPct}%
-                </span>
-              )}
             </div>
 
-            <p className="text-sm text-brand-muted leading-relaxed">{product.description}</p>
+            <p className="text-xs sm:text-sm text-brand-muted leading-relaxed line-clamp-3 sm:line-clamp-none">
+              {product.description}
+            </p>
 
             <div className="space-y-2 pt-1">
               <p className="text-sm font-semibold text-brand-text">
@@ -187,36 +194,38 @@ export default function ProductDetailPage({
           </div>
 
           <div className="space-y-4 pt-2">
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={handleOrderWA}
-                className="flex-1 py-3.5 px-5 rounded-full bg-[#C99A2E] hover:bg-[#B28522] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+                className="w-full sm:flex-1 py-3.5 px-5 rounded-full bg-[#C99A2E] hover:bg-[#B28522] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <Icon icon="ic:baseline-whatsapp" className="w-5 h-5" />
-                <span>Pesan Langsung via WhatsApp</span>
+                <span>Pesan via WhatsApp</span>
               </button>
-              <button
-                type="button"
-                onClick={() => onAddToCart(product, selectedSize, selectedVariant.name)}
-                className="py-3.5 px-5 rounded-full bg-brand-soft hover:bg-brand-pill text-brand font-semibold text-sm transition-colors inline-flex items-center justify-center gap-1.5"
-              >
-                <Icon icon="lucide:shopping-bag" className="w-4 h-4" />
-                <span>+ Keranjang</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleWishlist(product.id)}
-                aria-label="Simpan ke favorit"
-                className={`w-12 h-12 rounded-full border border-brand-border bg-white hover:border-brand flex items-center justify-center transition-colors self-center sm:self-auto shrink-0 ${
-                  isWished ? 'text-brand' : 'text-brand-muted hover:text-brand'
-                }`}
-              >
-                <Icon
-                  icon={isWished ? 'mdi:heart' : 'mdi:heart-outline'}
-                  className="w-5 h-5"
-                />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onAddToCart(product, selectedSize, selectedVariant.name)}
+                  className="flex-1 sm:flex-initial py-3.5 px-5 rounded-full bg-brand-soft hover:bg-brand-pill text-brand font-semibold text-sm transition-colors inline-flex items-center justify-center gap-1.5"
+                >
+                  <Icon icon="lucide:shopping-bag" className="w-4 h-4" />
+                  <span>+ Keranjang</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onToggleWishlist(product.id)}
+                  aria-label="Simpan ke favorit"
+                  className={`w-12 h-12 rounded-full border border-brand-border bg-white hover:border-brand flex items-center justify-center transition-colors shrink-0 ${
+                    isWished ? 'text-brand border-brand/40 bg-brand-soft' : 'text-brand-muted hover:text-brand'
+                  }`}
+                >
+                  <Icon
+                    icon={isWished ? 'mdi:heart' : 'mdi:heart-outline'}
+                    className="w-5 h-5"
+                  />
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-brand-border text-xs">

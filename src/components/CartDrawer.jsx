@@ -20,7 +20,7 @@ export default function CartDrawer({
       gsap.fromTo(
         drawerRef.current,
         { x: '100%' },
-        { x: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform' }
+        { x: 0, duration: 0.3, ease: 'power3.out', clearProps: 'transform' }
       );
     });
     return () => ctx.revert();
@@ -63,52 +63,66 @@ export default function CartDrawer({
       }}
       className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px]"
     >
-      <div ref={drawerRef} className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
-        <div className="px-6 py-4 border-b border-brand-border flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-bold text-brand-text">Keranjang Pesanan</h2>
-            <p className="text-xs text-brand-muted">Siap dikirim ke WhatsApp Admin Putri Cake</p>
-          </div>
+      <div
+        ref={drawerRef}
+        className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
+      >
+        {/* Header */}
+        <div className="px-5 py-4 border-b border-brand-border/70 flex items-center justify-between">
+          <h2 className="text-base sm:text-lg font-bold text-brand-text">
+            Keranjang ({cart.reduce((s, i) => s + i.qty, 0)})
+          </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup keranjang"
-            className="p-2 rounded-full hover:bg-brand-soft text-brand-muted hover:text-brand"
+            className="p-2 rounded-full hover:bg-brand-soft text-brand-muted hover:text-brand transition-colors"
           >
             <Icon icon="lucide:x" className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        {/* Clean Minimal Item List */}
+        <div className="flex-1 overflow-y-auto px-5 divide-y divide-brand-border/60">
           {cart.length === 0 ? (
-            <div className="text-center py-14 space-y-3">
-              <Icon icon="lucide:shopping-bag" className="w-10 h-10 text-brand/40 mx-auto" />
-              <p className="text-sm font-bold text-brand-text">Keranjang masih kosong</p>
+            <div className="text-center py-20 space-y-2">
+              <Icon icon="lucide:shopping-bag" className="w-10 h-10 text-brand/30 mx-auto" />
+              <p className="text-sm font-semibold text-brand-text">Keranjang kosong</p>
               <p className="text-xs text-brand-muted">
-                Pilih kue favoritmu dari katalog untuk dipesan via WhatsApp.
+                Tambahkan kue favoritmu untuk pesan via WhatsApp.
               </p>
             </div>
           ) : (
             cart.map((item, idx) => (
               <div
                 key={`${item.id}-${item.size}-${item.variant}`}
-                className="flex gap-3.5 p-3 rounded-2xl bg-brand-bg border border-brand-border"
+                className="flex items-center gap-3.5 py-4"
               >
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-16 h-16 rounded-xl object-cover shrink-0"
+                  className="w-16 h-16 rounded-xl object-cover shrink-0 bg-brand-soft"
                 />
-                <div className="flex-1 min-w-0 space-y-1">
-                  <h4 className="text-sm font-bold text-brand-text truncate">{item.name}</h4>
-                  <p className="text-xs text-brand-muted">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-2">
+                    <h4 className="text-sm font-bold text-brand-text truncate">{item.name}</h4>
+                    <button
+                      type="button"
+                      onClick={() => onRemoveItem(idx)}
+                      aria-label="Hapus item"
+                      className="text-brand-muted hover:text-rose-500 transition-colors shrink-0"
+                    >
+                      <Icon icon="lucide:trash-2" className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <p className="text-xs text-brand-muted truncate mt-0.5">
                     {item.variant} • {item.size}
                   </p>
-                  <p className="text-xs font-extrabold text-brand">
-                    {formatRupiah(item.price)}
-                  </p>
-                  <div className="flex items-center justify-between pt-1">
-                    <div className="inline-flex items-center gap-2 bg-white border border-brand-border rounded-full px-2 py-0.5">
+                  <div className="flex items-center justify-between mt-2">
+                    <p className="text-sm font-bold text-brand">
+                      {formatRupiah(item.price * item.qty)}
+                    </p>
+                    <div className="inline-flex items-center gap-2 bg-brand-soft/70 rounded-full px-2.5 py-0.5">
                       <button
                         type="button"
                         onClick={() => onUpdateQty(idx, -1)}
@@ -116,7 +130,7 @@ export default function CartDrawer({
                       >
                         -
                       </button>
-                      <span className="text-xs font-bold px-1">{item.qty}</span>
+                      <span className="text-xs font-bold">{item.qty}</span>
                       <button
                         type="button"
                         onClick={() => onUpdateQty(idx, 1)}
@@ -125,14 +139,6 @@ export default function CartDrawer({
                         +
                       </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onRemoveItem(idx)}
-                      className="text-xs text-rose-500 hover:underline font-medium inline-flex items-center gap-1"
-                    >
-                      <Icon icon="lucide:trash-2" className="w-3.5 h-3.5" />
-                      Hapus
-                    </button>
                   </div>
                 </div>
               </div>
@@ -140,26 +146,18 @@ export default function CartDrawer({
           )}
         </div>
 
-        <div className="p-6 border-t border-brand-border bg-brand-bg space-y-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="cart-customer-note"
-              className="text-xs font-semibold text-brand-text block"
-            >
-              Tanggal Kirim / Alamat / Catatan (Opsional)
-            </label>
-            <input
-              id="cart-customer-note"
-              type="text"
-              value={customerNote}
-              onChange={(e) => setCustomerNote(e.target.value)}
-              placeholder="Contoh: Kirim besok jam 10 pagi ke Jl. Melati No. 5"
-              className="w-full px-3.5 py-2 rounded-xl bg-white border border-brand-border text-sm focus:outline-none focus:border-brand"
-            />
-          </div>
+        {/* Clean Footer */}
+        <div className="p-5 border-t border-brand-border/70 bg-white space-y-3.5">
+          <input
+            type="text"
+            value={customerNote}
+            onChange={(e) => setCustomerNote(e.target.value)}
+            placeholder="Catatan: tanggal kirim / alamat (opsional)"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-brand-border/80 text-xs sm:text-sm focus:outline-none focus:border-brand"
+          />
 
-          <div className="flex items-center justify-between text-base font-bold text-brand-text">
-            <span>Estimasi Total</span>
+          <div className="flex items-center justify-between text-sm sm:text-base font-bold text-brand-text">
+            <span>Total</span>
             <span className="text-brand">{formatRupiah(total)}</span>
           </div>
 
@@ -170,7 +168,7 @@ export default function CartDrawer({
             className="w-full py-3.5 px-5 rounded-full bg-[#C99A2E] hover:bg-[#B28522] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
           >
             <Icon icon="ic:baseline-whatsapp" className="w-5 h-5" />
-            <span>Checkout Pesanan via WhatsApp</span>
+            <span>Pesan via WhatsApp</span>
           </button>
         </div>
       </div>

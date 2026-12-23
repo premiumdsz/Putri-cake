@@ -56,7 +56,7 @@ export default function HeroCarousel({ onSelectCategory }) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#361123]/95 via-[#581D3A]/75 to-[#7A2A52]/25" />
         <div
           ref={contentRef}
-          className="relative z-10 px-6 sm:px-16 py-6 sm:py-10 max-w-2xl text-white space-y-2 sm:space-y-3"
+          className="relative z-10 px-6 sm:px-16 py-7 sm:py-10 max-w-2xl text-white space-y-2.5 sm:space-y-3"
         >
           <p className="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-pink-200">
             {slide.badge}

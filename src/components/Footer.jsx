@@ -41,7 +41,7 @@ export default function Footer({ onSelectCategory }) {
       ref={footerRef}
       className="bg-gradient-to-b from-white to-[#FFF3F7] border-t border-brand-border/80 mt-8 sm:mt-14"
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {/* Brand Column */}
           <div className="footer-col space-y-3">

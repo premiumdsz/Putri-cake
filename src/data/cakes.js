@@ -7,7 +7,7 @@ export const STORE_CONFIG = {
   tagline: 'Kue lembut & fresh baked untuk setiap momen istimewa',
   whatsappNumber: '6281234567890',
   whatsappDisplay: '0812-3456-7890',
-  openHours: 'Setiap Hari, 08.00 – 20.00 WIB',
+  openHours: 'Setiap Hari, 08.00 - 20.00 WIB',
 };
 
 export const CATEGORIES = [
@@ -68,7 +68,7 @@ export const MOMENTS = [
 export const PRICE_RANGES = [
   { id: 'all', label: 'Semua Harga' },
   { id: 'under-50', label: 'Di bawah Rp 50.000' },
-  { id: '50-150', label: 'Rp 50.000 – Rp 150.000' },
+  { id: '50-150', label: 'Rp 50.000 - Rp 150.000' },
   { id: 'above-150', label: 'Di atas Rp 150.000' },
 ];
 
@@ -96,7 +96,7 @@ export const HERO_SLIDES = [
     subtitle: 'Lembut, manis pas, dibuat fresh tanpa bahan pengawet untuk setiap momenmu.',
     highlightLabel: 'DISKON SPESIAL',
     highlightValue: '15%',
-    priceNote: 'HARGA MULAI RP 38RB – RP 255RB',
+    priceNote: 'HARGA MULAI RP 38RB - RP 255RB',
     ctaText: 'LIHAT SEMUA KATALOG',
     category: 'semua',
     image: 'assets/images/mini-traybakes.jfif',

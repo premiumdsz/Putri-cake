@@ -126,7 +126,7 @@ export default function HomePage({
   return (
     <div className="relative overflow-x-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative z-10 max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pt-3 sm:pt-6 pb-5 sm:pb-8">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-6 sm:pb-8">
         <HeroCarousel onSelectCategory={onGoToCatalogWithCategory} />
       </section>
 
@@ -172,7 +172,7 @@ export default function HomePage({
       </div>
 
       {/* 3. SECTION PER KATEGORI (TANPA BORDER & BG PADA ICON) */}
-      <section className="relative z-10 max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-4 sm:space-y-6">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-5 sm:space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-widest text-brand">
@@ -189,7 +189,7 @@ export default function HomePage({
 
         <div
           ref={categoryGridRef}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
         >
           {CATEGORIES.map((cat) => {
             const active = filters.category === cat.id;
@@ -198,7 +198,7 @@ export default function HomePage({
                 key={cat.id}
                 type="button"
                 onClick={() => onUpdateFilter('category', cat.id)}
-                className={`cat-card group rounded-2xl sm:rounded-3xl p-3 sm:p-4 text-left border transition-all flex items-center sm:flex-col sm:items-start gap-3 ${
+                className={`cat-card group rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 text-left border transition-all flex items-center sm:flex-col sm:items-start gap-3 ${
                   active
                     ? 'bg-gradient-to-br from-brand to-brand-light text-white border-transparent shadow-md'
                     : 'bg-white/95 hover:bg-brand-soft/60 border-brand-border text-brand-text shadow-sm'
@@ -242,8 +242,8 @@ export default function HomePage({
       </div>
 
       {/* 4. KUE PILIHAN */}
-      <section className="relative z-10 bg-[#FFF2F6]/90 py-6 sm:py-10">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 space-y-3 sm:space-y-5">
+      <section className="relative z-10 bg-[#FFF2F6]/90 py-7 sm:py-10">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
           <div className="flex items-end justify-between gap-2 sm:gap-4">
             <div>
               <h2 className="text-lg sm:text-2xl font-bold text-brand-text">Kue Pilihan</h2>
@@ -297,8 +297,8 @@ export default function HomePage({
       </div>
 
       {/* 5. MOMEN SPESIAL */}
-      <section className="relative z-10 max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-6 sm:py-10">
-        <div ref={momentsRef} className="space-y-4 sm:space-y-6">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+        <div ref={momentsRef} className="space-y-5 sm:space-y-6">
           <div className="text-center max-w-xl mx-auto space-y-1">
             <span className="text-[11px] font-bold uppercase tracking-widest text-brand">
               SESUAIKAN DENGAN ACARAMU
@@ -308,7 +308,7 @@ export default function HomePage({
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {MOMENTS.map((moment, idx) => (
               <button
                 key={moment}
@@ -318,7 +318,7 @@ export default function HomePage({
                   window.location.hash = 'katalog';
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="moment-card rounded-2xl bg-white/95 hover:bg-brand-soft border border-brand-border p-3.5 sm:p-4 text-center flex flex-col items-center gap-2 transition-colors shadow-sm group"
+                className="moment-card rounded-2xl bg-white/95 hover:bg-brand-soft border border-brand-border p-4 text-center flex flex-col items-center gap-2 transition-colors shadow-sm group"
               >
                 <span className="w-10 h-10 rounded-full bg-brand-soft group-hover:bg-white text-brand flex items-center justify-center transition-colors">
                   <Icon icon={momentIcons[idx % momentIcons.length]} className="w-5 h-5" />
@@ -348,8 +348,8 @@ export default function HomePage({
       </div>
 
       {/* 6. SECTION TESTIMONI PELANGGAN (AUTO-SCROLL SLIDER + FOTO PROFILE) */}
-      <section className="relative z-10 bg-gradient-to-b from-[#FFF4EE] to-[#FFF8F5] py-6 sm:py-12 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 mb-5">
+      <section className="relative z-10 bg-gradient-to-b from-[#FFF4EE] to-[#FFF8F5] py-7 sm:py-12 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 mb-5">
           <div className="text-center max-w-xl mx-auto space-y-1">
             <span className="text-[11px] font-bold uppercase tracking-widest text-brand">
               KATA PELANGGAN KAMI
@@ -428,10 +428,10 @@ export default function HomePage({
       </div>
 
       {/* 7. CUSTOM ORDER & INFO BANNER (TANPA ICON DI BADGE PEMESANAN MUDAH) */}
-      <section className="relative z-10 max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6">
         <div
           ref={ctaBannerRef}
-          className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FFF0F6] via-[#FFF6F9] to-[#FFF2EB] border border-brand-border p-4 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-6 shadow-sm"
+          className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FFF0F6] via-[#FFF6F9] to-[#FFF2EB] border border-brand-border p-5 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-6 shadow-sm"
         >
           <div className="space-y-2 max-w-2xl">
             <span className="inline-block px-3 py-1 rounded-full bg-white text-brand text-xs font-bold shadow-sm">

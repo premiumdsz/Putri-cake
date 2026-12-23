@@ -65,8 +65,8 @@ export default function CatalogPage({
   }, [filters]);
 
   return (
-    <section className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-3 sm:py-6 space-y-3 sm:space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div>
           <h1 className="text-2xl font-bold text-brand-text">Katalog Putri Cake</h1>
           <p className="text-sm text-brand-muted mt-0.5">
@@ -99,11 +99,11 @@ export default function CatalogPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         <aside
           className={`${
             mobileFilterOpen ? 'block' : 'hidden'
-          } lg:block lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-3 sm:p-5 space-y-4 sm:space-y-6 lg:sticky lg:top-20`}
+          } lg:block lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-4 sm:p-5 space-y-5 sm:space-y-6 lg:sticky lg:top-20`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-bold text-sm text-brand-text">
@@ -123,7 +123,7 @@ export default function CatalogPage({
             <h3 className="text-xs font-bold uppercase tracking-wider text-brand-muted">
               Jenis Kue
             </h3>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
               {CATEGORIES.map((cat) => {
                 const active = filters.category === cat.id;
                 return (
@@ -131,16 +131,16 @@ export default function CatalogPage({
                     key={cat.id}
                     type="button"
                     onClick={() => onUpdateFilter('category', cat.id)}
-                    className={`p-2.5 rounded-2xl border text-center flex flex-col items-center gap-1.5 transition-all ${
+                    className={`p-2.5 rounded-2xl text-center flex flex-col items-center gap-1.5 transition-all ${
                       active
-                        ? 'bg-brand border-brand text-white shadow-sm'
-                        : 'bg-brand-soft/60 border-brand-border text-brand-text hover:border-brand'
+                        ? 'bg-brand text-white shadow-sm'
+                        : 'bg-brand-soft/60 hover:bg-brand-soft text-brand-text'
                     }`}
                   >
                     <img
                       src={cat.image}
                       alt={cat.name}
-                      className="w-10 h-10 rounded-full object-cover border-2 border-white"
+                      className="w-10 h-10 rounded-full object-cover"
                     />
                     <span className="text-[11px] font-semibold leading-tight">
                       {cat.name}

@@ -69,7 +69,7 @@ export default function Navbar({
           }`}
         >
           <div
-            className={`max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-5 transition-all duration-300 ${
+            className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-5 transition-all duration-300 ${
               scrolled ? 'h-14' : 'h-14 sm:h-16'
             }`}
           >
@@ -131,19 +131,39 @@ export default function Navbar({
         aria-label="Navigasi Mobile"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-brand-border shadow-[0_-6px_20px_-6px_rgba(184,41,100,0.12)] px-2 pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="flex items-center justify-around h-15">
+        <div className="flex items-end justify-around h-16 pb-1.5">
           <a href="#beranda" className={bottomLinkClass('beranda')}>
             <Icon icon="lucide:home" className="w-5 h-5" />
             <span>Beranda</span>
-          </a>
-          <a href="#katalog" className={bottomLinkClass('katalog')}>
-            <Icon icon="lucide:layout-grid" className="w-5 h-5" />
-            <span>Katalog</span>
           </a>
           <a href="#galeri" className={bottomLinkClass('galeri')}>
             <Icon icon="lucide:image" className="w-5 h-5" />
             <span>Galeri</span>
           </a>
+
+          {/* Center Special Katalog Button */}
+          <a
+            href="#katalog"
+            className="flex flex-col items-center justify-center flex-1 -mt-5"
+          >
+            <span
+              className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg ring-4 ring-white transition-transform active:scale-95 ${
+                route === 'katalog' || route === 'detail'
+                  ? 'bg-brand text-white'
+                  : 'bg-gradient-to-br from-brand to-brand-light text-white'
+              }`}
+            >
+              <Icon icon="lucide:layout-grid" className="w-5 h-5" />
+            </span>
+            <span
+              className={`text-[11px] font-bold mt-1 ${
+                route === 'katalog' || route === 'detail' ? 'text-brand' : 'text-brand-text'
+              }`}
+            >
+              Katalog
+            </span>
+          </a>
+
           <button
             type="button"
             onClick={onOpenCart}
@@ -152,7 +172,7 @@ export default function Navbar({
             <span className="relative">
               <Icon icon="lucide:shopping-bag" className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-gradient-to-r from-brand to-brand-light text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}

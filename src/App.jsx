@@ -77,7 +77,10 @@ export default function App() {
   });
 
   useEffect(() => {
-    const onHashChange = () => setNavState(parseHash());
+    const onHashChange = () => {
+      setNavState(parseHash());
+      window.scrollTo(0, 0);
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);

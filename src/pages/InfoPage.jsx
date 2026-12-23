@@ -27,8 +27,8 @@ export default function InfoPage() {
   }, []);
 
   return (
-    <section className="max-w-5xl mx-auto px-2 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-8">
-      <div className="bg-white/95 rounded-2xl sm:rounded-3xl border border-brand-border p-3.5 sm:p-10 space-y-4 sm:space-y-6 shadow-sm">
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-8">
+      <div className="bg-white/95 rounded-2xl sm:rounded-3xl border border-brand-border p-5 sm:p-10 space-y-5 sm:space-y-6 shadow-sm">
         <div className="space-y-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold">
             <Icon icon="lucide:info" className="w-3.5 h-3.5" />
